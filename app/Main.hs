@@ -1,6 +1,6 @@
 module Main (main) where
 
-import LMatrix (add)
+import LMatrix
 
 main :: IO ()
-main = print (add 2 3)
+main = print "dummy message cause I took too long to find depricated export :(("
