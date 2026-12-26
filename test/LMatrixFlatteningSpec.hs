@@ -6,13 +6,45 @@ import LMatrix
 
 spec :: Spec
 spec = do
+  {- The validation functions are currently implicitly tested. -}
+  describe "validateTestData" $ do
+    mapM_ validateTestData testMatrixAndMatrixConstructors
+  
+  describe "createFlatFromMatrix" $ do
+    mapM_ createFlatFromMatrix testMatrixAndMatrixConstructors
+  
+  describe "createMatrixFromFlat" $ do
+    mapM_ createMatrixFromFlat testMatrixAndMatrixConstructors
+
+  
+  describe "createConstructorFromMatrix" $ do
+    mapM_ createConstructorFromMatrix testMatrixAndMatrixConstructors
+  
   describe "createMatrixFromConstructor" $ do
     mapM_ createMatrixFromConstructor testMatrixAndMatrixConstructors
-    
   where 
+    validateTestData :: (MatrixConstructor, Matrix) -> Spec
+    validateTestData (c,matrix) = it ("creates:\n" ++ show c ++ "\nand\n" ++ show matrix) $
+      ((validateConstructor c == c) && (validate matrix == matrix)) `shouldBe` True
+    
+
+    createFlatFromMatrix :: (MatrixConstructor, Matrix) -> Spec
+    createFlatFromMatrix (MatrixConstructor _ _ flat,matrix) = it ("creates:\n" ++ show flat ++ "\nfrom\n" ++ show matrix) $
+      flatten matrix `shouldBe` flat
+
+    createMatrixFromFlat :: (MatrixConstructor, Matrix) -> Spec
+    createMatrixFromFlat (MatrixConstructor m n flat,matrix) = it ("creates:\n" ++ show matrix ++ "\nfrom\n" ++ show flat) $
+      fromFlat m n flat `shouldBe` matrix
+
+    
+    createConstructorFromMatrix :: (MatrixConstructor, Matrix) -> Spec
+    createConstructorFromMatrix (c,matrix) = it ("creates:\n" ++ show c ++ "\nfrom\n" ++ show matrix) $
+      toConstructor matrix `shouldBe` c
+
     createMatrixFromConstructor :: (MatrixConstructor, Matrix) -> Spec
-    createMatrixFromConstructor (c,m) = it ("creates:\n" ++ show m ++ "\nfrom\n" ++ show c) $
-      fromConstructor c `shouldBe` m
+    createMatrixFromConstructor (c,matrix) = it ("creates:\n" ++ show matrix ++ "\nfrom\n" ++ show c) $
+      fromConstructor c `shouldBe` matrix
+
 
     {- A set of constructors and matrices where each item in the list represents the one Matrix -}
     testMatrixAndMatrixConstructors :: [(MatrixConstructor, Matrix)]
