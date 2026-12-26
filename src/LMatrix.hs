@@ -11,6 +11,7 @@ import LMultiplication
 import LTypes
 
 import Data.Maybe (fromJust)
+import Data.List (transpose)
 
 
 -- | Checks validity of a Matrix.
@@ -50,19 +51,33 @@ validateConstructorSafe c@(MatrixConstructor m n xs) | m * n == length xs = Just
 -- | Flattens the Matrix.
 -- Note that a FlatMatrix is a concatination of rows, whereas a Matrix is a collection of columns.
 flatten :: Matrix -> FlatMatrix
-flatten = undefined
+flatten = flatMatrix . toConstructor 
 
 -- | Creates an m*n Matrix from its flat version.
 -- Note that a FlatMatrix is a concatination of rows, whereas a Matrix is a collection of columns.
 fromFlat :: M -> N -> FlatMatrix -> Matrix
-fromFlat = undefined
+fromFlat m n flat = fromConstructor $ MatrixConstructor m n flat
 
 -- | Creates a MatrixConstructor of a Matrix.
 -- Note that a FlatMatrix is a concatination of rows, whereas a Matrix is a collection of columns.
 toConstructor :: Matrix -> MatrixConstructor
-toConstructor = undefined
+toConstructor matrix = MatrixConstructor (mFromMatrix matrix) (nFromMatrix matrix) $ concat $ transpose $ validate matrix
 
 -- | Creates an m*n Matrix from a MatrixConstructor.
 -- Note that a FlatMatrix is a concatination of rows, whereas a Matrix is a collection of columns.
 fromConstructor :: MatrixConstructor -> Matrix
-fromConstructor = undefined
+fromConstructor = transpose . chunksOfConstructor . validateConstructor
+  where
+    chunksOfConstructor :: MatrixConstructor -> [[VectorElement]]
+    chunksOfConstructor c = chunksOf (n c) (flatMatrix c)
+
+    chunksOf :: Int -> [a] -> [[a]]
+    chunksOf _ [] = []
+    chunksOf p xs = take p xs : chunksOf p (drop p xs)
+
+mFromMatrix :: Matrix -> M
+mFromMatrix (v:_) = length v
+mFromMatrix _     = 0
+
+nFromMatrix :: Matrix -> N
+nFromMatrix = length

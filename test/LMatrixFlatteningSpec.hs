@@ -24,7 +24,7 @@ spec = do
     mapM_ createMatrixFromConstructor testMatrixAndMatrixConstructors
   where 
     validateTestData :: (MatrixConstructor, Matrix) -> Spec
-    validateTestData (c,matrix) = it ("creates:\n" ++ show c ++ "\nand\n" ++ show matrix) $
+    validateTestData (c,matrix) = it ("validate:\n" ++ show c ++ "\nand\n" ++ show matrix) $
       ((validateConstructor c == c) && (validate matrix == matrix)) `shouldBe` True
     
 
