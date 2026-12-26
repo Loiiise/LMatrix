@@ -1,12 +1,11 @@
 {-# LANGUAGE FunctionalDependencies #-}
 {-# LANGUAGE FlexibleInstances #-}
 
-{- Description
-The default Haskell `*` operator has type `a -> a -> a`.
-This works fine for matrix multiplication, but I wanted a singular operator that can be used to
-mulitply matrices with eachother, aswell as a scalar with a vector or a matrix, or a vector 
-and a matrix with each other.
--}
+-- | Custom multiplication for LMatrix types
+-- The default Haskell `*` operator has type `a -> a -> a`.
+-- This works fine for matrix multiplication, but I wanted a singular operator that can be used to
+-- mulitply matrices with eachother, aswell as a scalar with a vector or a matrix, or a vector 
+-- and a matrix with each other.
 
 module LMultiplication (LMultiply (..)) where
 
