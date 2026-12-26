@@ -1,4 +1,11 @@
-module LTypes (Scalar,VectorElement,Vector, Matrix,FlatMatrix,M,N,MatrixConstructor) where
+module LTypes (
+    Scalar,
+    VectorElement,Vector, 
+    Matrix,
+    FlatMatrix,
+    M,N,
+    MatrixConstructor (..)
+    ) where
 
 {- Scalar is an integer now, but could later be extended to other numeric types -}
 type Scalar = Int
@@ -23,3 +30,4 @@ type N = Int
 
 {- A MatrixConstructor is a convenient data structure that holds all information needed to construct a Matrix -}
 data MatrixConstructor = MatrixConstructor M N FlatMatrix
+  deriving (Eq)
