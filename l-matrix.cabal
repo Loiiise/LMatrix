@@ -59,7 +59,7 @@ common warnings
 
 library
     exposed-modules:  LMatrix
-    other-modules:    LTypes,LMultiplication
+    other-modules:    LTypes,LHelpers,LMultiplication
     hs-source-dirs:   src
     build-depends:    base
     default-language: Haskell2010
