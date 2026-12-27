@@ -1,0 +1,53 @@
+name: Release
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+concurrency: release
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Check for a new version
+        id: version
+        run: |
+          version=$(awk 'tolower($1) == "version:" {print $2; exit}' *.cabal | tr -d '\r')
+          test -n "$version"
+          echo "tag=v$version" >> "$GITHUB_OUTPUT"
+          if gh release view "v$version" >/dev/null 2>&1; then
+            echo "new=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "new=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: haskell-actions/setup@v2
+        if: steps.version.outputs.new == 'true'
+        with:
+          ghc-version: "9.10.3"
+          cabal-version: "latest"
+
+      - name: Build, test and package
+        if: steps.version.outputs.new == 'true'
+        run: |
+          cabal update
+          cabal build all --enable-tests
+          cabal test all --enable-tests --test-show-details=direct
+          cabal sdist all
+          cabal install all:exes --installdir=bin --install-method=copy
+          tar -czf binaries-linux-x86_64.tar.gz -C bin .
+
+      - name: Publish GitHub release
+        if: steps.version.outputs.new == 'true'
+        run: |
+          gh release create "${{ steps.version.outputs.tag }}" \
+            dist-newstyle/sdist/*.tar.gz binaries-linux-x86_64.tar.gz \
+            --target "$GITHUB_SHA" --generate-notes

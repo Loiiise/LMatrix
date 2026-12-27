@@ -9,6 +9,9 @@ Does what it says. If it doesn't pass, merge is blocked. Simple as that.
 ## Version check
 Checks version in feature branch and compares it to main. If it's the same but the code changed, it fails. Might not be blocking for the merge, but does warn the user just for an easy check.
 
+## Release
+Upon changes in main, checks if version is changed. If so, it releases the new version in GitHub.
+
 # Developer notes
 Use `cabal haddock` to generate documentation.
 
