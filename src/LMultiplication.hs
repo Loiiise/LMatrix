@@ -27,3 +27,6 @@ instance LMultiply Scalar Matrix Matrix where
 
 instance LMultiply Matrix Scalar Matrix where
   m *^ s = s *^ m
+
+instance LMultiply Matrix Matrix Matrix where
+  m1 *^ m2 = undefined
