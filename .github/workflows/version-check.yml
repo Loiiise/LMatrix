@@ -1,0 +1,35 @@
+name: version-check
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  version-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+
+      - name: Require a version bump
+        env:
+          BASE: origin/${{ github.base_ref }}
+        run: |
+          if git diff --quiet "$BASE...HEAD" -- src app '*.cabal'; then
+            echo "No relevant changes"
+            exit 0
+          fi
+          file=$(ls *.cabal)
+          get() { awk 'tolower($1) == "version:" {print $2; exit}' | tr -d '\r'; }
+          old=$(git show "$BASE:$file" | get)
+          new=$(get < "$file")
+          highest=$(printf '%s\n' "$old" "$new" | sort -V | tail -n1)
+          if [ "$old" = "$new" ] || [ "$highest" != "$new" ]; then
+            echo "::error::Raise the version above $old"
+            exit 1
+          fi
+          echo "Version raised from $old to $new"
