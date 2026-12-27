@@ -51,7 +51,7 @@ validateConstructorSafe c@(MatrixConstructor m n xs) | m * n == length xs = Just
 -- | Flattens the Matrix.
 -- Note that a FlatMatrix is a concatination of rows, whereas a Matrix is a collection of columns.
 flatten :: Matrix -> FlatMatrix
-flatten = flatMatrix . toConstructor 
+flatten = flatMatrixFromConstructor . toConstructor 
 
 -- | Creates an m*n Matrix from its flat version.
 -- Note that a FlatMatrix is a concatination of rows, whereas a Matrix is a collection of columns.
@@ -69,7 +69,7 @@ fromConstructor :: MatrixConstructor -> Matrix
 fromConstructor = transpose . chunksOfConstructor . validateConstructor
   where
     chunksOfConstructor :: MatrixConstructor -> [[VectorElement]]
-    chunksOfConstructor c = chunksOf (n c) (flatMatrix c)
+    chunksOfConstructor c = chunksOf (nFromConstructor c) (flatMatrixFromConstructor c)
 
     chunksOf :: Int -> [a] -> [[a]]
     chunksOf _ [] = []

@@ -29,5 +29,5 @@ type M = Int
 type N = Int
 
 -- | A MatrixConstructor is a convenient data structure that holds all information needed to construct a Matrix
-data MatrixConstructor = MatrixConstructor { m :: M, n :: N, flatMatrix :: FlatMatrix}
+data MatrixConstructor = MatrixConstructor { mFromConstructor :: M, nFromConstructor :: N, flatMatrixFromConstructor :: FlatMatrix}
   deriving (Show,Eq)
