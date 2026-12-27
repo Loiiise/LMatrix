@@ -21,3 +21,9 @@ instance LMultiply Scalar Vector Vector where
   
 instance LMultiply Vector Scalar Vector where
   v *^ s = s *^ v
+
+instance LMultiply Scalar Matrix Matrix where
+  s *^ m = map (s *^) m
+
+instance LMultiply Matrix Scalar Matrix where
+  m *^ s = s *^ m
