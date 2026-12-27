@@ -1,0 +1,39 @@
+name: Build and test
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: haskell-actions/setup@v2
+        id: setup
+        with:
+          ghc-version: "9.10.3"
+          cabal-version: "latest"
+
+      - name: Configure and plan
+        run: |
+          cabal update
+          cabal configure --enable-tests
+          cabal build all --dry-run
+
+      - name: Cache dependencies
+        uses: actions/cache@v5
+        with:
+          path: ${{ steps.setup.outputs.cabal-store }}
+          key: ${{ runner.os }}-ghc-${{ steps.setup.outputs.ghc-version }}-${{ hashFiles('dist-newstyle/cache/plan.json') }}
+          restore-keys: ${{ runner.os }}-ghc-${{ steps.setup.outputs.ghc-version }}-
+
+      - name: Build library, executables and tests
+        run: cabal build all --ghc-options="-Wall -Werror"
+
+      - name: Run tests
+        run: cabal test all --ghc-options="-Wall -Werror" --test-show-details=direct

@@ -20,7 +20,7 @@ name:               l-matrix
 -- PVP summary:     +-+------- breaking API changes
 --                  | | +----- non-breaking API additions
 --                  | | | +--- code changes with no API change
-version:            0.1.0.0
+version:            0.1.0.1
 
 -- A short (one-line) description of the package.
 -- synopsis:
@@ -62,12 +62,6 @@ library
     other-modules:    LTypes,LMultiplication
     hs-source-dirs:   src
     build-depends:    base
-    default-language: Haskell2010
-
-executable l-matrix
-    main-is:          Main.hs
-    hs-source-dirs:   app
-    build-depends:    base, l-matrix
     default-language: Haskell2010
 
 test-suite l-matrix-test
