@@ -7,12 +7,12 @@ module LMatrix (
     module LTypes
     ) where
 
-import LMultiplication
-import LTypes
-
 import Data.Maybe (fromJust)
 import Data.List (transpose)
 
+import LTypes
+import LHelpers
+import LMultiplication
 
 -- | Checks validity of a Matrix.
 -- A Matrix is considered valid if all its Vectors are the same size.
@@ -24,16 +24,9 @@ validate = fromJust . validateSafe
 -- A Matrix is considered valid if all its Vectors are the same size.
 -- Returns validated Matrix if succesfull, Nothing otherwise.
 validateSafe :: Matrix -> Maybe Matrix
-validateSafe matrix | isValid matrix = Just matrix
-                    | otherwise      = Nothing
-  where
-    isValid :: Matrix -> Bool
-    isValid [] = True
-    isValid (firstVector:otherVectors) = vectorsHaveLength (length firstVector) otherVectors
-      where
-        vectorsHaveLength :: Int -> Matrix -> Bool
-        vectorsHaveLength _ []     = True
-        vectorsHaveLength m (v:vs) = length v == m && vectorsHaveLength m vs
+validateSafe matrix | all ((== mFromMatrix matrix) . length) matrix = Just matrix
+                    | otherwise                                     = Nothing
+      
 
 -- | Checks validity of a MatrixConstructor.
 -- A MatrixConstructor is considered valid if its FlatMatrix has m*n elements.
@@ -74,10 +67,3 @@ fromConstructor = transpose . chunksOfConstructor . validateConstructor
     chunksOf :: Int -> [a] -> [[a]]
     chunksOf _ [] = []
     chunksOf p xs = take p xs : chunksOf p (drop p xs)
-
-mFromMatrix :: Matrix -> M
-mFromMatrix (v:_) = length v
-mFromMatrix _     = 0
-
-nFromMatrix :: Matrix -> N
-nFromMatrix = length

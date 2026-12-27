@@ -10,6 +10,7 @@
 module LMultiplication (LMultiply (..)) where
 
 import LTypes
+import LHelpers
 
 infixr 7 *^
 
@@ -27,3 +28,7 @@ instance LMultiply Scalar Matrix Matrix where
 
 instance LMultiply Matrix Scalar Matrix where
   m *^ s = s *^ m
+
+instance LMultiply Matrix Matrix Matrix where
+  m1 *^ m2 | nFromMatrix m1 == mFromMatrix m2 = [ [ sum (zipWith (*) row col) | row <- (rowsFromMatrix m1) ] | col <- m2 ]
+           | otherwise                        = error $ "Incompatible dimensions for multiplication:\n" ++ show m1 ++ "\nand\n" ++ show m2
