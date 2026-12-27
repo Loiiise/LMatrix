@@ -24,16 +24,9 @@ validate = fromJust . validateSafe
 -- A Matrix is considered valid if all its Vectors are the same size.
 -- Returns validated Matrix if succesfull, Nothing otherwise.
 validateSafe :: Matrix -> Maybe Matrix
-validateSafe matrix | isValid matrix = Just matrix
-                    | otherwise      = Nothing
-  where
-    isValid :: Matrix -> Bool
-    isValid [] = True
-    isValid (firstVector:otherVectors) = vectorsHaveLength (length firstVector) otherVectors
-      where
-        vectorsHaveLength :: Int -> Matrix -> Bool
-        vectorsHaveLength _ []     = True
-        vectorsHaveLength m (v:vs) = length v == m && vectorsHaveLength m vs
+validateSafe matrix | all ((== mFromMatrix matrix) . length) matrix = Just matrix
+                    | otherwise                                     = Nothing
+      
 
 -- | Checks validity of a MatrixConstructor.
 -- A MatrixConstructor is considered valid if its FlatMatrix has m*n elements.
