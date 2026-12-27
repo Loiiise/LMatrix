@@ -33,7 +33,7 @@ jobs:
           restore-keys: ${{ runner.os }}-ghc-${{ steps.setup.outputs.ghc-version }}-
 
       - name: Build library, executables and tests
-        run: cabal build all
+        run: cabal build all --ghc-options="-Wall -Werror"
 
       - name: Run tests
-        run: cabal test all --test-show-details=direct
+        run: cabal test all --ghc-options="-Wall -Werror" --test-show-details=direct
