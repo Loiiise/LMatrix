@@ -1,4 +1,4 @@
-name: version-check
+name: Version check
 
 on:
   pull_request:
@@ -19,7 +19,7 @@ jobs:
         env:
           BASE: origin/${{ github.base_ref }}
         run: |
-          if git diff --quiet "$BASE...HEAD" -- src app '*.cabal'; then
+          if git diff --quiet "$BASE...HEAD" -- src '*.cabal'; then
             echo "No relevant changes"
             exit 0
           fi

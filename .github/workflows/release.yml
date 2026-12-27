@@ -42,12 +42,10 @@ jobs:
           cabal build all --enable-tests
           cabal test all --enable-tests --test-show-details=direct
           cabal sdist all
-          cabal install all:exes --installdir=bin --install-method=copy
-          tar -czf binaries-linux-x86_64.tar.gz -C bin .
 
       - name: Publish GitHub release
         if: steps.version.outputs.new == 'true'
         run: |
           gh release create "${{ steps.version.outputs.tag }}" \
-            dist-newstyle/sdist/*.tar.gz binaries-linux-x86_64.tar.gz \
+            dist-newstyle/sdist/*.tar.gz \
             --target "$GITHUB_SHA" --generate-notes

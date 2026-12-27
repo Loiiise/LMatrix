@@ -16,3 +16,5 @@ Upon changes in main, checks if version is changed. If so, it releases the new v
 Use `cabal haddock` to generate documentation.
 
 Also if something funky is up while running the usual `cabal test --test-show-details=direct`, please please please run `cabal clean` before you break your head over it.
+
+`cabal repl` lets me run the lib in the commandline.
